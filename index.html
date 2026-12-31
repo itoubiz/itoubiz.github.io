@@ -1,20 +1,617 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Itoubiz - Développement d'applications mobiles</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Itoubiz — Développement d'applications Android et solutions numériques</title>
+  <meta name="description" content="Itoubiz développe des applications Android et des solutions numériques : VBE, ElecSplit, Praudio et DQCO." />
+  <link rel="icon" href="logo/logo%20site.png" />
   <style>
-    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f9fafb; color: #111827; text-align: center; }
-    .card { padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 400px; }
-    a { color: #2563eb; text-decoration: none; font-weight: 500; }
+    :root {
+      --orange: #f15a00;
+      --orange-dark: #d44c00;
+      --ink: #161616;
+      --muted: #5c5c5c;
+      --line: #ece7e1;
+      --bg: #f7f4f0;
+      --card: #ffffff;
+      --shadow: 0 18px 40px rgba(22, 22, 22, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 244, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 46px;
+      width: auto;
+    }
+
+    .legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font: inherit;
+      font-weight: 650;
+      border-radius: 999px;
+      padding: 10px 16px;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--orange-dark); }
+
+    .banner {
+      margin: 28px auto 36px;
+      overflow: hidden;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.22), transparent 28%),
+        linear-gradient(135deg, #1a1a1a 0%, #2b211b 48%, #f15a00 140%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .banner-inner {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 42px 40px;
+    }
+
+    .banner-logo {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 28px;
+      padding: 10px;
+    }
+
+    .banner h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .banner p {
+      margin-top: 12px;
+      max-width: 620px;
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .apps {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 8px 4px 28px;
+    }
+
+    .app-card {
+      flex: 0 0 220px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 16px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: visible;
+    }
+
+    .app-logo {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      background: #fff;
+      display: block;
+    }
+
+    .app-card a.logo-link {
+      display: inline-flex;
+      border-radius: 28px;
+      outline-offset: 4px;
+    }
+
+    .app-card h3 {
+      margin-top: 12px;
+      font-size: 1.15rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 24px;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fff1e8;
+      color: var(--orange-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge.placeholder {
+      visibility: hidden;
+    }
+
+    .app-card .btn {
+      margin-top: 14px;
+      width: 100%;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 32px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 16, 16, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 40;
+    }
+
+    .overlay.open { display: flex; }
+
+    .panel {
+      width: min(760px, 100%);
+      max-height: min(86vh, 860px);
+      overflow: auto;
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px 26px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel #desc-body { overflow: auto; }
+
+    .panel h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .panel h3 {
+      margin: 18px 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .panel p, .panel li { color: #333; }
+
+    .panel ul { padding-left: 18px; margin: 8px 0 0; }
+
+    .panel-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .legal-page {
+      display: none;
+      padding: 28px 0 48px;
+    }
+
+    .legal-page.open { display: block; }
+
+    .legal-page .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .legal-page h2 { margin-bottom: 8px; }
+    .legal-page h3 { margin: 20px 0 6px; }
+    .legal-page ul { padding-left: 18px; }
+    .legal-page a { color: var(--orange-dark); }
+
+    .home.hidden { display: none; }
+
+    @media (max-width: 820px) {
+      .banner-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 28px 20px;
+      }
+
+      .banner-logo { margin: 0 auto; }
+
+      .banner p { margin-left: auto; margin-right: auto; }
+
+      .nav { flex-wrap: wrap; padding: 12px 0; }
+
+      .legal-nav {
+        width: 100%;
+        flex-wrap: nowrap;
+      }
+
+      .legal-nav .btn {
+        flex: 1 1 0;
+        font-size: 0.78rem;
+        padding: 9px 8px;
+        white-space: nowrap;
+      }
+
+      .apps { justify-content: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Itoubiz</h1>
-    <p>Développement d'applications Android et solutions numériques.</p>
-    <p><a href="https://itoubiz.github.io/elecsplit-privacy/">Politique de confidentialité</a></p>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" id="brand-home">
+        <img src="logo/itoubiz.png" alt="Itoubiz" />
+      </a>
+      <nav class="legal-nav" aria-label="Informations légales">
+        <button class="btn btn-ghost" type="button" data-open-page="privacy">Politique de confidentialité</button>
+        <button class="btn btn-ghost" type="button" data-open-page="terms">Conditions d’utilisation</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="home" class="home">
+      <section class="wrap banner" id="accueil">
+        <div class="banner-inner">
+          <img class="banner-logo" src="logo/logo%20site.png" alt="Logo Itoubiz" />
+          <div>
+            <h1>Itoubiz</h1>
+            <p>Développement d'applications Android et solutions numériques.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="applications">
+        <div class="section-title">
+          <h2>Nos applications</h2>
+          <p>Cliquez sur un logo pour ouvrir la fiche Google Play.</p>
+        </div>
+
+        <div class="apps">
+          <article class="app-card">
+            <a class="logo-link" href="https://play.google.com/store/apps/details?id=com.vbe.evangelisation" target="_blank" rel="noopener noreferrer" title="Ouvrir VBE sur Google Play">
+              <img class="app-logo" src="logo/vbe.png" alt="Logo VBE" />
+            </a>
+            <h3>VBE</h3>
+            <span class="badge placeholder">Disponible</span>
+            <button class="btn btn-primary" type="button" data-app="vbe">Description</button>
+          </article>
+
+          <article class="app-card">
+            <a class="logo-link" href="https://play.google.com/store/apps/details?id=com.rappely.application.elecsplit" target="_blank" rel="noopener noreferrer" title="Ouvrir ElecSplit sur Google Play">
+              <img class="app-logo" src="logo/elecsplit.png" alt="Logo ElecSplit" />
+            </a>
+            <h3>ElecSplit</h3>
+            <span class="badge placeholder">Disponible</span>
+            <button class="btn btn-primary" type="button" data-app="elecsplit">Description</button>
+          </article>
+
+          <article class="app-card">
+            <a class="logo-link" href="https://play.google.com/store/apps/details?id=com.application.praudio" target="_blank" rel="noopener noreferrer" title="Praudio — bientôt sur Google Play" data-soon="Praudio">
+              <img class="app-logo" src="logo/praudio.png" alt="Logo Praudio" />
+            </a>
+            <h3>Praudio</h3>
+            <span class="badge">Bientôt</span>
+            <button class="btn btn-primary" type="button" data-app="praudio">Description</button>
+          </article>
+
+          <article class="app-card">
+            <a class="logo-link" href="https://play.google.com/store/apps/details?id=transmission.rapports.dq_co" target="_blank" rel="noopener noreferrer" title="DQCO — bientôt sur Google Play" data-soon="DQCO">
+              <img class="app-logo" src="logo/dqco.png" alt="Logo DQCO" />
+            </a>
+            <h3>DQCO</h3>
+            <span class="badge">Bientôt</span>
+            <button class="btn btn-primary" type="button" data-app="dqco">Description</button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap legal-page" id="privacy">
+      <div class="card">
+        <h2>Politique de confidentialité</h2>
+        <p>Dernière mise à jour : 31 décembre 2026</p>
+        <p>Cette politique décrit comment Itoubiz traite les informations liées à ce site et à ses applications Android.</p>
+
+        <h3>1. Responsable</h3>
+        <p>Itoubiz Apps — Togo. Contact : <a href="mailto:simplisteidx@gmail.com">simplisteidx@gmail.com</a> — +228 90 92 96 21.</p>
+
+        <h3>2. Données du site</h3>
+        <p>Ce site vitrine ne crée pas de compte utilisateur et ne demande pas de formulaire. L’hébergement GitHub Pages peut enregistrer des journaux techniques (adresse IP, navigateur, pages consultées) selon les règles de GitHub.</p>
+
+        <h3>3. Applications</h3>
+        <p>Chaque application a sa propre politique de confidentialité :</p>
+        <ul>
+          <li><a href="https://itoubiz.github.io/vbe-privacy/" target="_blank" rel="noopener noreferrer">Politique de confidentialité VBE</a></li>
+          <li><a href="https://itoubiz.github.io/elecsplit-privacy/" target="_blank" rel="noopener noreferrer">Politique de confidentialité ElecSplit</a></li>
+        </ul>
+        <p>Les politiques de Praudio et DQCO seront publiées avec leur mise en ligne sur Google Play.</p>
+
+        <h3>4. Google Play</h3>
+        <p>Les téléchargements, achats et avis se font sur Google Play. Google traite alors les données selon sa propre politique.</p>
+
+        <h3>5. Vos droits</h3>
+        <p>Vous pouvez demander l’accès, la correction ou la suppression des données liées à un compte d’application en écrivant à l’adresse de contact ci-dessus.</p>
+
+        <div class="panel-actions">
+          <button class="btn btn-primary" type="button" data-close-page>Retour à l’accueil</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap legal-page" id="terms">
+      <div class="card">
+        <h2>Conditions d’utilisation</h2>
+        <p>Dernière mise à jour : 31 décembre 2026</p>
+        <p>En consultant ce site, vous acceptez les présentes conditions.</p>
+
+        <h3>1. Objet</h3>
+        <p>Le site itoubiz.github.io présente Itoubiz et ses applications Android. Il ne remplace pas les fiches Google Play ni les conditions propres à chaque application.</p>
+
+        <h3>2. Utilisation du site</h3>
+        <p>Vous pouvez consulter les pages, ouvrir les fiches Google Play et lire les descriptions. Toute reproduction non autorisée des logos, textes ou visuels est interdite.</p>
+
+        <h3>3. Applications</h3>
+        <p>VBE et ElecSplit sont disponibles sur Google Play. Praudio et DQCO sont présentés comme applications à venir. Les fonctions, prix et achats intégrés sont ceux indiqués sur Google Play au moment du téléchargement.</p>
+
+        <h3>4. Responsabilité</h3>
+        <p>Les applications sont fournies comme outils d’aide. Les résultats (calculs, contenus, exports) dépendent des informations saisies et de l’usage qui en est fait. Itoubiz s’efforce de fournir un service fiable, sans garantir une disponibilité ininterrompue.</p>
+
+        <h3>5. Liens externes</h3>
+        <p>Les liens vers Google Play ou d’autres sites ouvrent des services tiers. Itoubiz n’est pas responsable de leur contenu ni de leurs règles.</p>
+
+        <h3>6. Contact</h3>
+        <p>Pour toute question : <a href="mailto:simplisteidx@gmail.com">simplisteidx@gmail.com</a>.</p>
+
+        <div class="panel-actions">
+          <button class="btn btn-primary" type="button" data-close-page>Retour à l’accueil</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Itoubiz — Développement d'applications Android et solutions numériques.</div>
+  </footer>
+
+  <div class="overlay" id="desc-overlay" role="dialog" aria-modal="true" aria-labelledby="desc-title">
+    <div class="panel">
+      <h2 id="desc-title"></h2>
+      <div id="desc-body"></div>
+      <div class="panel-actions">
+        <button class="btn btn-ghost" type="button" id="desc-close">Fermer</button>
+        <a class="btn btn-primary" id="desc-play" href="#" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </div>
+    </div>
   </div>
+
+  <script>
+    const apps = {
+      vbe: {
+        title: "VBE — Vivre les Bontés de l’Éternel",
+        play: "https://play.google.com/store/apps/details?id=com.vbe.evangelisation",
+        soon: false,
+        html: `
+          <p>VBE rassemble dans une seule application la Bible, des méditations, des prières, des témoignages et des contenus édifiants.</p>
+          <ul>
+            <li>Prédications, messages audio et prières quotidiennes</li>
+            <li>Témoignages chrétiens</li>
+            <li>Bible en français et en anglais</li>
+            <li>Jeu de questions-réponses bibliques</li>
+            <li>Compte utilisateur, favoris et synchronisation</li>
+          </ul>
+          <p>L’application aide à grandir dans la foi et à rester connecté à la Parole au quotidien.</p>
+        `
+      },
+      elecsplit: {
+        title: "ElecSplit",
+        play: "https://play.google.com/store/apps/details?id=com.rappely.application.elecsplit",
+        soon: false,
+        html: `
+          <p>ElecSplit répartit une facture d’électricité entre plusieurs ménages ou sous-compteurs, sans calcul compliqué.</p>
+          <ul>
+            <li>Ajout des sous-compteurs et saisie des relevés</li>
+            <li>Calcul du prix du kWh et de la part de chaque logement</li>
+            <li>Historique, graphiques et statistiques</li>
+            <li>Export PDF et tickets imprimables</li>
+            <li>Suivi des paiements</li>
+          </ul>
+          <p>Utile pour une colocation, un immeuble, une cour ou tout compteur principal partagé.</p>
+        `
+      },
+      praudio: {
+        title: "Praudio",
+        play: "https://play.google.com/store/apps/details?id=com.application.praudio",
+        soon: true,
+        html: `
+          <p>Praudio est un studio audio de poche : enregistrez, montez et partagez vos audios simplement.</p>
+          <ul>
+            <li>Enregistrement et montage de projets audio</li>
+            <li>Pistes, volumes et effets</li>
+            <li>Export et partage</li>
+            <li>Fonctions avancées : transcription, séparation voix/musique et outils IA</li>
+          </ul>
+          <p>Publication prévue prochainement sur Google Play.</p>
+        `
+      },
+      dqco: {
+        title: "DQCO — Data Quality",
+        play: "https://play.google.com/store/apps/details?id=transmission.rapports.dq_co",
+        soon: true,
+        html: `
+          <p>DQCO aide à contrôler la qualité des données et à suivre les rapports.</p>
+          <ul>
+            <li>Contrôle de concordance des données</li>
+            <li>Suivi des résultats et des statistiques</li>
+            <li>Préparation et transmission des rapports</li>
+          </ul>
+          <p>Publication prévue prochainement sur Google Play.</p>
+        `
+      }
+    };
+
+    const home = document.getElementById("home");
+    const overlay = document.getElementById("desc-overlay");
+    const descTitle = document.getElementById("desc-title");
+    const descBody = document.getElementById("desc-body");
+    const descPlay = document.getElementById("desc-play");
+
+    function showHome() {
+      home.classList.remove("hidden");
+      document.querySelectorAll(".legal-page").forEach((page) => page.classList.remove("open"));
+      window.scrollTo(0, 0);
+    }
+
+    function showPage(id) {
+      home.classList.add("hidden");
+      document.querySelectorAll(".legal-page").forEach((page) => page.classList.toggle("open", page.id === id));
+      window.scrollTo(0, 0);
+    }
+
+    function openDescription(key) {
+      const app = apps[key];
+      descTitle.textContent = app.title;
+      descBody.innerHTML = app.html;
+      descPlay.href = app.play;
+      descPlay.textContent = app.soon ? "Bientôt sur Google Play" : "Ouvrir Google Play";
+      overlay.classList.add("open");
+    }
+
+    function closeDescription() {
+      overlay.classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-app]").forEach((button) => {
+      button.addEventListener("click", () => openDescription(button.dataset.app));
+    });
+
+    document.querySelectorAll("[data-open-page]").forEach((button) => {
+      button.addEventListener("click", () => showPage(button.dataset.openPage));
+    });
+
+    document.querySelectorAll("[data-close-page]").forEach((button) => {
+      button.addEventListener("click", showHome);
+    });
+
+    document.getElementById("brand-home").addEventListener("click", (event) => {
+      event.preventDefault();
+      showHome();
+    });
+
+    document.getElementById("desc-close").addEventListener("click", closeDescription);
+    overlay.addEventListener("click", (event) => {
+      if (event.target === overlay) closeDescription();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDescription();
+    });
+
+    document.querySelectorAll("[data-soon]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        alert(link.dataset.soon + " sera bientôt disponible sur Google Play.");
+      });
+    });
+  </script>
 </body>
 </html>
